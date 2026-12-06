@@ -1,0 +1,608 @@
+{
+  "seo": {
+    "title": "RackRight — From the rack to the buyer",
+    "description": "Every piece in its right place. RackRight turns one photo into a ready product, keeps every shelf counted and sends buyers a catalog they can open on WhatsApp."
+  },
+  "hero": {
+    "eyebrow": "Made for craft workshops and makers",
+    "title": "From the rack\n*to the buyer.*",
+    "lead": "Every piece in its right place. RackRight turns one photo into a ready product, keeps every shelf counted and sends buyers a catalog they can open on WhatsApp.",
+    "primaryCta": { "label": "Get the app", "href": "/#get-the-app" },
+    "secondaryCta": { "label": "See how it works", "href": "/#how" },
+    "checks": [
+      "One photo fills name, category, size and tags",
+      "Works offline in the godown",
+      "In English, Hindi, Marwari and Gujarati"
+    ],
+    "photo": {
+      "src": "/images/photos/hero-showroom.png",
+      "alt": "A showroom of carved furniture, brassware and textiles",
+      "width": 470,
+      "height": 660
+    },
+    "phone": {
+      "src": "/images/phones/phone-overview.png",
+      "alt": "RackRight app home screen: Namaste, Ramesh",
+      "width": 449,
+      "height": 808
+    },
+    "cards": [
+      {
+        "kind": "product",
+        "photo": {
+          "src": "/images/photos/photo-brass-urli.jpg",
+          "alt": "",
+          "width": 340,
+          "height": 340
+        },
+        "name": "Brass urli 18″",
+        "tag": { "label": "AI", "tone": "plum", "icon": "sparkles" },
+        "meta": "Home décor › Brassware"
+      },
+      {
+        "kind": "status",
+        "icon": "camera",
+        "tone": "plum",
+        "title": "5 fields filled from your photo",
+        "subtitle": "You check, then save"
+      },
+      {
+        "kind": "status",
+        "icon": "eye",
+        "tone": "green",
+        "title": "Sunita Kapoor opened your catalog",
+        "subtitle": "Fourth open · brass urlis"
+      }
+    ]
+  },
+  "channels": {
+    "intro": "List once. Sell where your buyers already are.",
+    "items": [
+      "Amazon",
+      "Flipkart",
+      "Etsy",
+      "IndiaMART",
+      "Instagram",
+      "Facebook",
+      "WhatsApp",
+      "RackRight Market"
+    ]
+  },
+  "pillars": {
+    "eyebrow": "What RackRight does",
+    "title": "From the first photo to the final follow-up.",
+    "subtitle": "Three jobs every workshop does by hand today. RackRight does them from the phone already in your pocket.",
+    "items": [
+      {
+        "title": "One photo.\nProduct ready.",
+        "body": "Photograph a piece and RackRight suggests its name, category, size and tags. Nothing is saved until you confirm.",
+        "background": {
+          "src": "/images/photos/photo-workshop.jpg",
+          "alt": "",
+          "width": 340,
+          "height": 340
+        },
+        "rows": [
+          {
+            "kind": "card",
+            "inset": { "side": "right", "size": 34 },
+            "card": {
+              "lead": {
+                "kind": "photo",
+                "photo": {
+                  "src": "/images/photos/photo-armchair.jpg",
+                  "alt": "",
+                  "width": 340,
+                  "height": 340
+                },
+                "size": 64
+              },
+              "title": "Carved sheesham armchair",
+              "inlineTag": { "label": "AI", "tone": "plum", "icon": "appSpark" },
+              "subtitle": "Furniture › Chairs"
+            }
+          },
+          {
+            "kind": "card",
+            "inset": { "side": "left", "size": 34 },
+            "card": {
+              "lead": { "kind": "icon", "icon": "appCamera", "tone": "plum", "size": 40 },
+              "title": "5 fields filled from your photo",
+              "subtitle": "You check, then save"
+            }
+          },
+          { "kind": "tags", "tags": ["Sheesham wood", "66 × 70 × 92 cm"] }
+        ]
+      },
+      {
+        "title": "Scan a shelf.\nKnow your stock.",
+        "body": "Every godown, rack and shelf gets a QR label. Scan to see what is stored there, record a sale or move stock in seconds.",
+        "background": {
+          "src": "/images/photos/photo-shelves.jpg",
+          "alt": "",
+          "width": 340,
+          "height": 340
+        },
+        "rows": [
+          {
+            "kind": "card",
+            "inset": { "side": "right", "size": 20 },
+            "card": {
+              "lead": { "kind": "icon", "icon": "appQr", "tone": "plum", "size": 48 },
+              "title": "Shelf 3 · G1-A-B-03",
+              "subtitle": "Godown 1 › Room A › Rack B",
+              "tag": { "label": "86 pcs", "tone": "plum" }
+            }
+          },
+          {
+            "kind": "card",
+            "inset": { "side": "left", "size": 20 },
+            "card": {
+              "lead": {
+                "kind": "photo",
+                "photo": {
+                  "src": "/images/photos/photo-brass-urli.jpg",
+                  "alt": "",
+                  "width": 340,
+                  "height": 340
+                },
+                "size": 44
+              },
+              "title": "Brass urli 18\"",
+              "subtitle": "Sold 1 · now 1 left",
+              "tag": { "label": "Low stock", "tone": "amber" }
+            }
+          },
+          {
+            "kind": "card",
+            "inset": { "side": "right", "size": 20 },
+            "card": {
+              "lead": { "kind": "icon", "icon": "appWifi", "tone": "grey", "size": 40 },
+              "title": "Works offline in the godown",
+              "subtitle": "Uploads when you reach Wi-Fi"
+            }
+          }
+        ]
+      },
+      {
+        "title": "Share catalogs.\nFollow up on time.",
+        "body": "Send private catalog links on WhatsApp, track who opened them and never miss a follow-up with a buyer.",
+        "background": {
+          "src": "/images/photos/photo-brassware.jpg",
+          "alt": "",
+          "width": 340,
+          "height": 340
+        },
+        "rows": [
+          {
+            "kind": "card",
+            "inset": { "side": "right", "size": 28 },
+            "card": {
+              "lead": { "kind": "icon", "icon": "appLink", "tone": "plum", "size": 40 },
+              "title": "Diwali brass collection",
+              "subtitle": "18 pieces · open till 21 Nov",
+              "tag": { "label": "Shared", "tone": "green" }
+            }
+          },
+          {
+            "kind": "bubble",
+            "text": "Namaste Sunita ji, Jangid Arts has picked 18 pieces for you."
+          },
+          {
+            "kind": "card",
+            "inset": { "side": "right", "size": 28 },
+            "card": {
+              "lead": { "kind": "avatar", "initials": "SK" },
+              "title": "Sunita Kapoor",
+              "subtitle": "Follow up today · 3:00 pm",
+              "tag": { "label": "Hot", "tone": "red" }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "features": [
+    {
+      "id": "feature-ai",
+      "eyebrow": "AI images",
+      "title": "Studio shots, without the studio.",
+      "body": "Turn a workshop photo into a clean studio image for your catalog. Nothing AI-made is used until you approve it, and your original photo always stays.",
+      "checks": [
+        "Compare your photo and the AI image side by side",
+        "Templates like studio white and warm room",
+        "A daily cap on AI calls, so there are no surprises"
+      ],
+      "phones": [
+        {
+          "src": "/images/phones/phone-ai-images.png",
+          "alt": "AI images screen in the app",
+          "width": 359,
+          "height": 672
+        },
+        {
+          "src": "/images/phones/phone-review-ai.png",
+          "alt": "Review AI image screen in the app",
+          "width": 359,
+          "height": 640
+        }
+      ],
+      "mobilePhone": 1
+    },
+    {
+      "id": "feature-catalog",
+      "eyebrow": "Catalog links",
+      "title": "A private catalog for every buyer.",
+      "body": "Pick the pieces, choose the day the link ends and send it on WhatsApp. You see when the buyer opens it and which pieces they look at longest.",
+      "checks": [
+        "Share by WhatsApp, QR, link or email",
+        "Prices protected by a one-time code",
+        "Every link ends on the date you pick"
+      ],
+      "phones": [
+        {
+          "src": "/images/phones/phone-new-catalog-link.png",
+          "alt": "New catalog link screen in the app",
+          "width": 359,
+          "height": 672
+        },
+        {
+          "src": "/images/phones/phone-link-ready.png",
+          "alt": "Link ready screen in the app",
+          "width": 359,
+          "height": 640
+        }
+      ],
+      "mobilePhone": 0
+    },
+    {
+      "id": "feature-customers",
+      "eyebrow": "Customers & follow-ups",
+      "title": "Never miss a follow-up again.",
+      "body": "Scan a visiting card or import your phone contacts. RackRight keeps every buyer, enquiry and promised call in one place.",
+      "checks": [
+        "Follow-ups due today on one screen",
+        "Message templates and campaigns",
+        "A pipeline from first enquiry to won order"
+      ],
+      "phones": [
+        {
+          "src": "/images/phones/phone-follow-ups.png",
+          "alt": "Follow-ups screen in the app",
+          "width": 359,
+          "height": 672
+        },
+        {
+          "src": "/images/phones/phone-customers.png",
+          "alt": "Customers screen in the app",
+          "width": 359,
+          "height": 640
+        }
+      ],
+      "mobilePhone": 0
+    },
+    {
+      "id": "selling",
+      "eyebrow": "Selling & channels",
+      "title": "List once. Sell on every channel.",
+      "body": "Send products to Amazon, Flipkart, Etsy and IndiaMART, and plan Instagram and Facebook posts from one calendar. RackRight shows what a marketplace will refuse before you send.",
+      "checks": [
+        "Listings checked before they go out",
+        "Titles and captions written with AI",
+        "One calendar for every social post"
+      ],
+      "phones": [
+        {
+          "src": "/images/phones/phone-listings.png",
+          "alt": "Listings screen in the app",
+          "width": 359,
+          "height": 672
+        },
+        {
+          "src": "/images/phones/phone-social-calendar.png",
+          "alt": "Social calendar screen in the app",
+          "width": 359,
+          "height": 640
+        }
+      ],
+      "mobilePhone": 0
+    }
+  ],
+  "tools": {
+    "id": "tools",
+    "eyebrow": "Everyday tools",
+    "title": "Built for the godown, not the boardroom.",
+    "subtitle": "The small things that save your team an hour every day.",
+    "items": [
+      {
+        "icon": "wifiOff",
+        "title": "Works offline",
+        "body": "Stock changes, scans and new products are kept as drafts and sent when you are back online."
+      },
+      {
+        "icon": "qr",
+        "title": "QR labels for every shelf",
+        "body": "Print labels for godowns, racks and shelves. Scan one to see exactly what is stored there."
+      },
+      {
+        "icon": "bell",
+        "title": "Low-stock alerts",
+        "body": "Set a low-stock level for each product and know the moment a piece is running out."
+      },
+      {
+        "icon": "users",
+        "title": "Team roles",
+        "body": "Invite staff with the right role. Cost price stays hidden unless a role may see it."
+      },
+      {
+        "icon": "file",
+        "title": "Price lists and exports",
+        "body": "Download price list PDFs for trade buyers, and stock sheets in CSV or Excel."
+      },
+      {
+        "icon": "message",
+        "title": "Daily summary on WhatsApp",
+        "body": "A morning summary of low stock, follow-ups and enquiries, sent to you on WhatsApp."
+      }
+    ]
+  },
+  "market": {
+    "eyebrow": "RackRight Market",
+    "title": "Your storefront, in front of real buyers.",
+    "subtitle": "Publish chosen pieces to RackRight Market. Hotels, designers and exporters find your workshop and send enquiries and quote requests straight to your phone.",
+    "checks": [
+      "A verified maker profile for your workshop",
+      "You choose which pieces go on the market",
+      "Reply to enquiries and send quotes in one thread"
+    ],
+    "primaryCta": { "label": "Open your storefront", "modal": "signup" },
+    "secondaryCta": { "label": "Browse the Market", "modal": "market" },
+    "phones": [
+      {
+        "src": "/images/phones/phone-market-home.png",
+        "alt": "RackRight Market home screen in the app",
+        "width": 391,
+        "height": 705
+      },
+      {
+        "src": "/images/phones/phone-storefront.png",
+        "alt": "Storefront screen in the app",
+        "width": 391,
+        "height": 705
+      }
+    ]
+  },
+  "languages": {
+    "eyebrow": "Languages",
+    "title": "Speaks the language of your workshop.",
+    "subtitle": "Choose English, Hindi, Marwari or Gujarati when you sign in, and change it any time in Profile.",
+    "groupLabel": "Language",
+    "defaultCode": "en",
+    "options": [
+      { "code": "en", "glyph": "A", "name": "English", "english": "English", "script": "latin" },
+      { "code": "hi", "glyph": "अ", "name": "हिन्दी", "english": "Hindi", "script": "devanagari" },
+      {
+        "code": "mwr",
+        "glyph": "म",
+        "name": "मारवाड़ी",
+        "english": "Marwari",
+        "script": "devanagari"
+      },
+      { "code": "gu", "glyph": "ગ", "name": "ગુજરાતી", "english": "Gujarati", "script": "gujarati" }
+    ],
+    "greeting": {
+      "icon": "greet",
+      "label": "How the app will greet you",
+      "text": "Namaste! Welcome to RackRight."
+    }
+  },
+  "how": {
+    "eyebrow": "How it works",
+    "title": "Ready to sell\nin six steps.",
+    "intro": "Set up your workshop once. After that, every new piece takes a single photo.",
+    "cta": { "label": "Get the app", "modal": "getapp" },
+    "steps": [
+      {
+        "title": "Add workshop details",
+        "body": "Name, GST, address and logo.",
+        "tag": "Jangid Arts",
+        "image": {
+          "src": "/images/photos/photo-showroom-wide.jpg",
+          "alt": "",
+          "width": 600,
+          "height": 338
+        }
+      },
+      {
+        "title": "Invite your team",
+        "body": "Add staff and choose what each role can see.",
+        "tag": "Priya and Sunita joined",
+        "image": {
+          "src": "/images/photos/photo-workshop.jpg",
+          "alt": "",
+          "width": 340,
+          "height": 340
+        }
+      },
+      {
+        "title": "Add locations and QR",
+        "body": "Godowns, racks and shelves, each with its own label.",
+        "tag": "Shelf 3 · G1-A-B-03",
+        "image": {
+          "src": "/images/photos/photo-shelves.jpg",
+          "alt": "",
+          "width": 340,
+          "height": 340
+        }
+      },
+      {
+        "title": "Photograph a product",
+        "body": "One photo fills in the details for you.",
+        "tag": "5 fields filled",
+        "image": {
+          "src": "/images/photos/photo-armchair.jpg",
+          "alt": "",
+          "width": 340,
+          "height": 340
+        }
+      },
+      {
+        "title": "Approve an AI image",
+        "body": "Nothing AI-made is used unasked.",
+        "tag": "AI image · Approved",
+        "image": {
+          "src": "/images/photos/photo-brass-urli.jpg",
+          "alt": "",
+          "width": 340,
+          "height": 340
+        }
+      },
+      {
+        "title": "Share a catalog link",
+        "body": "Send it to a buyer on WhatsApp.",
+        "tag": "Diwali brass set · Shared",
+        "image": {
+          "src": "/images/photos/photo-brassware.jpg",
+          "alt": "",
+          "width": 340,
+          "height": 340
+        }
+      }
+    ]
+  },
+  "trust": {
+    "id": "trust",
+    "eyebrow": "Your data",
+    "title": "Your workshop’s data stays yours.",
+    "subtitle": "RackRight suggests and you decide. These promises are built into every screen of the app.",
+    "items": [
+      {
+        "icon": "shieldCheck",
+        "title": "Nothing saved until you confirm",
+        "body": "RackRight suggests the details. You check them before a product is saved."
+      },
+      {
+        "icon": "phone",
+        "title": "Photos stay on your phone",
+        "body": "Pictures stay on the device until you save a product."
+      },
+      {
+        "icon": "sparkles",
+        "title": "AI only with your approval",
+        "body": "Nothing AI-made appears in a catalog until you approve it."
+      },
+      {
+        "icon": "lock",
+        "title": "Cost price stays private",
+        "body": "Cost price is left out of exports unless a role may see it."
+      }
+    ]
+  },
+  "faq": {
+    "id": "questions",
+    "eyebrow": "Questions",
+    "title": "Good to know before you start.",
+    "subtitle": "Still unsure? Write to us and we will help you set up your workshop.",
+    "cta": { "label": "Contact us", "href": "/contact" },
+    "items": [
+      {
+        "question": "Does RackRight work without internet?",
+        "answer": "Yes. Stock changes, scans and new products are saved as offline drafts and sent when you are back online. AI images, catalog links and exports need a connection.",
+        "provisional": false
+      },
+      {
+        "question": "Which languages can my team use?",
+        "answer": "English, Hindi, Marwari and Gujarati. Choose a language when you sign in, and change it any time in Profile.",
+        "provisional": true
+      },
+      {
+        "question": "Will AI change my products without asking?",
+        "answer": "No. RackRight suggests and you decide. Nothing is saved until you confirm it, and nothing AI-made is used until you approve it.",
+        "provisional": true
+      },
+      {
+        "question": "Where can I sell from RackRight?",
+        "answer": "Send products to Amazon, Flipkart, Etsy and IndiaMART, plan Instagram and Facebook posts, share private catalog links on WhatsApp and publish chosen pieces to RackRight Market.",
+        "provisional": true
+      },
+      {
+        "question": "Can my staff see cost prices?",
+        "answer": "Only if their role allows it. Cost price stays hidden unless a role may see it, and it is left out of exports.",
+        "provisional": true
+      }
+    ]
+  },
+  "getApp": {
+    "id": "get-the-app",
+    "title": "Put every piece\nin its *right place.*",
+    "subtitle": "Set up your workshop in six steps and send your first catalog today.",
+    "primaryCta": { "label": "Get the app", "modal": "getapp" },
+    "secondaryCta": { "label": "Book a demo", "modal": "demo" },
+    "points": ["Works offline", "Four languages", "Nothing saved until you confirm"],
+    "background": {
+      "src": "/images/photos/photo-showroom-wide.jpg",
+      "alt": "",
+      "width": 600,
+      "height": 338
+    },
+    "phones": [
+      {
+        "src": "/images/phones/cta-phone-products.png",
+        "alt": "Products screen in the app",
+        "width": 478,
+        "height": 596
+      },
+      {
+        "src": "/images/phones/cta-phone-overview.png",
+        "alt": "RackRight app home screen",
+        "width": 497,
+        "height": 636
+      }
+    ],
+    "cards": [
+      {
+        "kind": "product",
+        "photo": {
+          "src": "/images/photos/photo-brass-urli.jpg",
+          "alt": "",
+          "width": 340,
+          "height": 340
+        },
+        "name": "Brass urli 18″",
+        "tag": { "label": "AI", "tone": "plum", "icon": "sparkles" },
+        "meta": "Home décor › Brassware"
+      },
+      {
+        "kind": "status",
+        "icon": "eye",
+        "tone": "green",
+        "title": "Sunita Kapoor opened your catalog",
+        "subtitle": "Fourth open · brass urlis"
+      }
+    ]
+  },
+  "download": {
+    "id": "download",
+    "eyebrow": "Get the app",
+    "title": "Your whole workshop,\nin your pocket.",
+    "subtitle": "Download RackRight and send your first catalog today.",
+    "note": "In English, Hindi, Marwari and Gujarati.",
+    "stores": [
+      {
+        "kicker": "Download on the",
+        "label": "App Store",
+        "icon": { "src": "/images/store/store-app-store.png", "alt": "", "width": 28, "height": 28 }
+      },
+      {
+        "kicker": "Get it on",
+        "label": "Google Play",
+        "icon": {
+          "src": "/images/store/store-google-play.png",
+          "alt": "",
+          "width": 28,
+          "height": 28
+        }
+      }
+    ]
+  }
+}

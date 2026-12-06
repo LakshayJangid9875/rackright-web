@@ -1,0 +1,98 @@
+{
+  "closeLabel": "Close",
+  "signin": {
+    "kicker": "Namaste",
+    "title": "Welcome back",
+    "body": "Sign in with the account your workshop owner gave you.",
+    "identifier": { "label": "Email or mobile number", "placeholder": "ramesh@jangidarts.in" },
+    "password": { "label": "Password", "placeholder": "••••••••••" },
+    "remember": "Keep me signed in",
+    "forgot": "Forgot password?",
+    "submit": "Sign in",
+    "divider": "or",
+    "otp": "Send me a one-time code",
+    "signupPrompt": "New to RackRight?",
+    "signupLink": "Sign up",
+    "footnote": "Your workspace data stays within your workshop."
+  },
+  "forgot": {
+    "kicker": "No problem",
+    "title": "Forgot your password?",
+    "body": "Enter the email or mobile number you sign in with. We’ll send a link to set a new one.",
+    "identifier": { "label": "Email or mobile number", "placeholder": "priya@jangidarts.in" },
+    "submit": "Send reset link",
+    "note": "Staff added by mobile only? Ask your owner — they can reset it from Team.",
+    "back": "Back to sign in"
+  },
+  "sent": {
+    "title": "Check your inbox",
+    "body": "We sent a link to {address}. Open it to set a new password.",
+    "fallbackAddress": "priya@jangidarts.in",
+    "back": "Back to sign in"
+  },
+  "otp": {
+    "kicker": "Verify it’s you",
+    "title": "Enter the code",
+    "body": "We sent a 6-digit code to +91 98290 •••45 by SMS.",
+    "codeLabel": "6-digit code",
+    "digitLabel": "Digit {n}",
+    "resendIn": "Didn’t get it? New code in",
+    "resendPrompt": "Didn’t get it?",
+    "resend": "Send a new code",
+    "resendSeconds": 28,
+    "submit": "Verify",
+    "usePassword": "Use password instead"
+  },
+  "signup": {
+    "title": "Create your account",
+    "body": "Set up RackRight for your workshop.",
+    "name": { "label": "Your name", "placeholder": "Ramesh Jangid" },
+    "workshop": { "label": "Workshop name", "placeholder": "Jangid Arts" },
+    "identifier": { "label": "Email or mobile number", "placeholder": "ramesh@jangidarts.in" },
+    "password": { "label": "Password", "placeholder": "••••••••••" },
+    "consent": "I agree to the [Terms of use](/terms) and [Privacy policy](/privacy)",
+    "submit": "Create account",
+    "signinPrompt": "Already have an account?",
+    "signinLink": "Sign in"
+  },
+  "demo": {
+    "kicker": "Demo",
+    "title": "Book a demo",
+    "body": "See RackRight working with your own pieces. Leave your details and we will arrange a time.",
+    "name": { "label": "Your name", "placeholder": "Ramesh Jangid" },
+    "workshop": { "label": "Workshop name", "placeholder": "Jangid Arts" },
+    "mobile": { "label": "Mobile number", "placeholder": "+91 98290 12345" },
+    "submit": "Request a demo"
+  },
+  "getapp": {
+    "kicker": "Get the app",
+    "title": "RackRight on your phone",
+    "body": "Enter your mobile number and we will send you a link to the app.",
+    "mobile": { "label": "Mobile number", "placeholder": "+91 98290 12345" },
+    "submit": "Send me the link",
+    "footnote": "Works in English, Hindi, Marwari and Gujarati."
+  },
+  "thanks": {
+    "title": "Thank you",
+    "body": "We have your details. You will hear from us shortly.",
+    "close": "Close"
+  },
+  "market": {
+    "eyebrow": "RackRight Market",
+    "title": "Makers, not middlemen.",
+    "body": "Every shop on RackRight Market is a workshop. Browse by craft, save the pieces you like and ask for a quote. Your question goes straight to the maker.",
+    "checks": [
+      "Shop by craft: home décor, furniture, brassware",
+      "Photos approved by the maker",
+      "Ask for a quote on any piece"
+    ],
+    "hint": "The Market opens in the RackRight app.",
+    "cta": { "label": "Get the app", "modal": "getapp" },
+    "phone": {
+      "src": "/images/phones/phone-market-home.png",
+      "alt": "RackRight Market home screen in the app",
+      "width": 391,
+      "height": 705
+    }
+  }
+}

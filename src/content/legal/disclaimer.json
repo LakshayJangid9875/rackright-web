@@ -1,0 +1,118 @@
+{
+  "slug": "disclaimer",
+  "seo": {
+    "title": "Disclaimer",
+    "description": "What RackRight does, and what it does not promise."
+  },
+  "hero": {
+    "breadcrumb": "Disclaimer",
+    "eyebrow": "Legal",
+    "title": "Disclaimer",
+    "subtitle": "What RackRight does, and what it does not promise.",
+    "meta": [
+      {
+        "icon": "calendar",
+        "label": "Last updated 1 December 2026"
+      },
+      {
+        "icon": "phone",
+        "label": "App and website"
+      }
+    ],
+    "background": {
+      "src": "/images/photos/photo-brassware.jpg",
+      "alt": "",
+      "width": 600,
+      "height": 338
+    }
+  },
+  "glance": [
+    {
+      "icon": "sparkles",
+      "title": "AI can be wrong",
+      "body": "Always check an AI suggestion or image before you approve it."
+    },
+    {
+      "icon": "bag",
+      "title": "Marketplaces decide",
+      "body": "A marketplace may refuse or remove a listing under its own rules."
+    },
+    {
+      "icon": "users",
+      "title": "Makers own their listings",
+      "body": "Details on RackRight Market come from the workshop itself."
+    }
+  ],
+  "sections": [
+    {
+      "number": "01",
+      "title": "General information",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The information in the RackRight app and on this website is provided for general use. We work to keep it correct, but we do not promise it is complete or free of mistakes."
+        }
+      ]
+    },
+    {
+      "number": "02",
+      "title": "AI suggestions and images",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "RackRight uses AI to suggest names, categories, sizes, tags, descriptions and images. These are suggestions and can be wrong. Check that an AI image matches the real piece, including its carving, proportions and colour, before you approve it."
+        }
+      ]
+    },
+    {
+      "number": "03",
+      "title": "Marketplaces and social channels",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Amazon, Flipkart, Etsy, IndiaMART, Instagram and Facebook are separate services with their own rules. RackRight shows what a marketplace is likely to refuse before you send, but the final decision is theirs."
+        }
+      ]
+    },
+    {
+      "number": "04",
+      "title": "Listings on RackRight Market",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Product details, photos and prices on RackRight Market are supplied by the workshop that makes the piece. Buyers should confirm the details with the maker before placing an order."
+        }
+      ]
+    },
+    {
+      "number": "05",
+      "title": "Prices, stock and quotes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Prices and stock are shown as the workshop entered them and can change. A quote is an offer from the maker to the buyer; RackRight is not a party to it."
+        }
+      ]
+    },
+    {
+      "number": "06",
+      "title": "Working offline",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Changes made offline are saved on the device and sent when you are back online. Until then, other members of your team may not see them."
+        }
+      ]
+    },
+    {
+      "number": "07",
+      "title": "No professional advice",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Nothing in RackRight is tax, legal or financial advice. Speak to a qualified adviser about GST and other obligations of your business."
+        }
+      ]
+    }
+  ]
+}

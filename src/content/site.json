@@ -1,0 +1,190 @@
+{
+  "name": "RackRight",
+  "tagline": "From the rack to the buyer",
+  "description": "Every piece in its right place. RackRight turns one photo into a ready product, keeps every shelf counted and sends buyers a catalog they can open on WhatsApp.",
+  "nav": {
+    "links": [
+      {
+        "label": "Features",
+        "href": "/#features"
+      },
+      {
+        "label": "How it works",
+        "href": "/#how"
+      },
+      {
+        "label": "Selling",
+        "href": "/#selling"
+      },
+      {
+        "label": "Market",
+        "href": "/#market"
+      },
+      {
+        "label": "Languages",
+        "href": "/#languages"
+      }
+    ],
+    "signIn": "Sign in",
+    "cta": {
+      "label": "Get the app",
+      "href": "/#get-the-app"
+    },
+    "menuLabel": "Menu"
+  },
+  "footer": {
+    "blurb": "Every piece in its right place.\nFrom the rack to the buyer.",
+    "columns": [
+      {
+        "title": "Product",
+        "links": [
+          {
+            "label": "Inventory",
+            "href": "/#features"
+          },
+          {
+            "label": "AI images",
+            "href": "/#feature-ai"
+          },
+          {
+            "label": "Catalog links",
+            "href": "/#feature-catalog"
+          },
+          {
+            "label": "Customers",
+            "href": "/#feature-customers"
+          },
+          {
+            "label": "Selling & channels",
+            "href": "/#selling"
+          },
+          {
+            "label": "RackRight Market",
+            "href": "/#market"
+          }
+        ]
+      },
+      {
+        "title": "Workshop",
+        "links": [
+          {
+            "label": "How it works",
+            "href": "/#how"
+          },
+          {
+            "label": "Languages",
+            "href": "/#languages"
+          },
+          {
+            "label": "Your data",
+            "href": "/#trust"
+          },
+          {
+            "label": "Questions",
+            "href": "/#questions"
+          }
+        ]
+      },
+      {
+        "title": "Company",
+        "links": [
+          {
+            "label": "About",
+            "href": "/about"
+          },
+          {
+            "label": "Contact",
+            "href": "/contact"
+          },
+          {
+            "label": "Sign in",
+            "modal": "signin"
+          }
+        ]
+      }
+    ],
+    "legal": [
+      {
+        "label": "Privacy policy",
+        "href": "/privacy"
+      },
+      {
+        "label": "Terms of use",
+        "href": "/terms"
+      },
+      {
+        "label": "Disclaimer",
+        "href": "/disclaimer"
+      },
+      {
+        "label": "Delete account",
+        "href": "/delete-account"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact"
+      }
+    ],
+    "copyright": "© 2026 RackRight. All rights reserved."
+  },
+  "legalNav": [
+    {
+      "label": "Privacy policy",
+      "href": "/privacy",
+      "icon": "shieldCheck"
+    },
+    {
+      "label": "Terms of use",
+      "href": "/terms",
+      "icon": "file"
+    },
+    {
+      "label": "Disclaimer",
+      "href": "/disclaimer",
+      "icon": "info"
+    },
+    {
+      "label": "Delete account",
+      "href": "/delete-account",
+      "icon": "trash"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact",
+      "icon": "mail"
+    }
+  ],
+  "help": {
+    "title": "Need help?",
+    "body": "Write to us and we will help you set up your workshop.",
+    "cta": {
+      "label": "Contact us",
+      "href": "/contact"
+    }
+  },
+  "labels": {
+    "home": "Home",
+    "breadcrumb": "Breadcrumb",
+    "legalNav": "Legal pages"
+  },
+  "notFound": {
+    "breadcrumb": "Page not found",
+    "eyebrow": "404",
+    "title": "This page is not on the shelf.",
+    "subtitle": "The link may be old or mistyped. Everything else is where you left it.",
+    "background": {
+      "src": "/images/photos/photo-shelves.jpg",
+      "alt": "",
+      "width": 340,
+      "height": 340
+    },
+    "primaryCta": {
+      "label": "Back to home",
+      "href": "/"
+    },
+    "secondaryCta": {
+      "label": "Contact us",
+      "href": "/contact"
+    }
+  }
+}

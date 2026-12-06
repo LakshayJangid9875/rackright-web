@@ -1,0 +1,177 @@
+{
+  "slug": "terms",
+  "seo": {
+    "title": "Terms of use",
+    "description": "The rules for using the RackRight app, RackRight Market and this website."
+  },
+  "hero": {
+    "breadcrumb": "Terms of use",
+    "eyebrow": "Legal",
+    "title": "Terms of use",
+    "subtitle": "The rules for using the RackRight app, RackRight Market and this website.",
+    "meta": [
+      {
+        "icon": "calendar",
+        "label": "Last updated 1 December 2026"
+      },
+      {
+        "icon": "globe",
+        "label": "Governed by the laws of India"
+      }
+    ],
+    "background": {
+      "src": "/images/photos/photo-shelves.jpg",
+      "alt": "",
+      "width": 600,
+      "height": 338
+    }
+  },
+  "glance": [
+    {
+      "icon": "box",
+      "title": "Your content stays yours",
+      "body": "Your products, photos and customer lists belong to you."
+    },
+    {
+      "icon": "users",
+      "title": "Owners set the roles",
+      "body": "The workshop owner decides what each team member can see and do."
+    },
+    {
+      "icon": "bag",
+      "title": "Marketplaces decide",
+      "body": "Each marketplace applies its own rules to what you send."
+    }
+  ],
+  "sections": [
+    {
+      "number": "01",
+      "title": "Agreeing to these terms",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "By creating an account or using RackRight you agree to these terms. If you use RackRight for a workshop, you agree on its behalf."
+        }
+      ]
+    },
+    {
+      "number": "02",
+      "title": "Your account and workspace",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A workshop owner creates the workspace and invites the team. Keep your sign-in details safe; you are responsible for what is done from your account. Owners decide what each role can see and do."
+        }
+      ]
+    },
+    {
+      "number": "03",
+      "title": "Your content",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "You own the products, photos, prices and customer lists you add. You give us permission to store and show them as needed to run RackRight for you. You confirm you have the right to use everything you upload."
+        }
+      ]
+    },
+    {
+      "number": "04",
+      "title": "AI features",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "RackRight uses AI to suggest product details and images. Suggestions can be wrong, so nothing is saved or shown to buyers until you approve it. A daily cap applies to AI calls, and AI stops for the day when the cap is reached."
+        }
+      ]
+    },
+    {
+      "number": "05",
+      "title": "Marketplaces and social channels",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "When you send listings or posts to Amazon, Flipkart, Etsy, IndiaMART, Instagram or Facebook, you must follow the rules of that service. It may refuse, change or remove your content, and that decision is theirs."
+        }
+      ]
+    },
+    {
+      "number": "06",
+      "title": "RackRight Market",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Makers are responsible for their listings, prices, quotes and delivery. Any order or quote is an agreement between the buyer and the maker."
+        }
+      ]
+    },
+    {
+      "number": "07",
+      "title": "Acceptable use",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Do not use RackRight to:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "List anything that is unlawful to sell.",
+            "Upload photos or content you have no right to use.",
+            "Send unwanted messages to customer lists.",
+            "Try to break, copy or overload the service."
+          ]
+        }
+      ]
+    },
+    {
+      "number": "08",
+      "title": "Changes and availability",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "We improve RackRight often, so features may change. We aim to keep the service running, but it may be unavailable at times for maintenance or reasons outside our control."
+        }
+      ]
+    },
+    {
+      "number": "09",
+      "title": "Ending your account",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "You can delete your account at any time from the [Delete account](/delete-account) page. We may suspend an account that breaks these terms."
+        }
+      ]
+    },
+    {
+      "number": "10",
+      "title": "Liability",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "RackRight is provided as it is. To the extent the law allows, we are not liable for lost sales, lost data or other indirect loss arising from the use of the service."
+        }
+      ]
+    },
+    {
+      "number": "11",
+      "title": "Governing law",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "These terms are governed by the laws of India."
+        }
+      ]
+    },
+    {
+      "number": "12",
+      "title": "Contact",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Questions about these terms? Write to [support@rackright.in](mailto:support@rackright.in)."
+        }
+      ]
+    }
+  ]
+}

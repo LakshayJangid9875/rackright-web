@@ -1,0 +1,79 @@
+{
+  "seo": {
+    "title": "About",
+    "description": "RackRight is an app for craft workshops and makers. From the rack to the buyer."
+  },
+  "hero": {
+    "breadcrumb": "About",
+    "eyebrow": "About",
+    "title": "Every piece in\nits right place.",
+    "subtitle": "RackRight is an app for craft workshops and makers. From the rack to the buyer.",
+    "meta": [
+      { "icon": "wifiOff", "label": "Works offline" },
+      { "icon": "globe", "label": "Four languages" }
+    ],
+    "background": {
+      "src": "/images/photos/photo-showroom-wide.jpg",
+      "alt": "",
+      "width": 600,
+      "height": 338
+    }
+  },
+  "story": {
+    "title": "Why RackRight",
+    "paragraphs": [
+      "A workshop is full of pieces that are hard to describe and easy to lose track of. One carved chair looks like the next on a spreadsheet, and the buyer is on WhatsApp, not in the godown.",
+      "RackRight starts from a photo. It suggests the name, category, size and tags, puts the piece on a shelf with a QR label, and sends buyers a private catalog they can open on their phone."
+    ],
+    "emphasis": "You stay in charge. Nothing is saved until you confirm it, and nothing AI-made is used until you approve it.",
+    "photos": [
+      {
+        "src": "/images/photos/photo-workshop.jpg",
+        "alt": "Photographing a carved chair in the workshop",
+        "width": 340,
+        "height": 340
+      },
+      {
+        "src": "/images/photos/photo-brass-urli.jpg",
+        "alt": "Brass urli",
+        "width": 340,
+        "height": 340
+      },
+      {
+        "src": "/images/photos/photo-armchair.jpg",
+        "alt": "Sheesham armchair",
+        "width": 340,
+        "height": 340
+      }
+    ]
+  },
+  "facts": [
+    { "value": "4", "label": "languages: English, Hindi, Marwari and Gujarati" },
+    { "value": "7", "label": "places to sell, from Amazon to RackRight Market" },
+    { "value": "6", "label": "steps to set up a workshop" },
+    { "value": "1", "label": "photo to make a product ready" }
+  ],
+  "values": [
+    {
+      "icon": "shieldCheck",
+      "title": "You confirm first",
+      "body": "RackRight suggests. You check every detail before it becomes a product."
+    },
+    {
+      "icon": "wifiOff",
+      "title": "Built for the godown",
+      "body": "It works offline, with QR labels for every godown, rack and shelf."
+    },
+    {
+      "icon": "users",
+      "title": "Makers, not middlemen",
+      "body": "On RackRight Market every shop is a workshop, and a buyer’s question goes straight to the maker."
+    }
+  ],
+  "cta": {
+    "title": "Want to see it with your own pieces?",
+    "body": "Write to us and we will help you set up your workshop.",
+    "primaryCta": { "label": "Contact us", "href": "/contact" },
+    "secondaryCta": { "label": "Back to home", "href": "/" }
+  }
+}

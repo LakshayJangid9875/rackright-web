@@ -1,0 +1,70 @@
+{
+  "seo": {
+    "title": "Delete your account",
+    "description": "Ask us to delete your RackRight account and the data in it. The request takes a minute."
+  },
+  "hero": {
+    "breadcrumb": "Delete account",
+    "eyebrow": "Account",
+    "title": "Delete your account",
+    "subtitle": "Ask us to delete your RackRight account and the data in it. The request takes a minute.",
+    "meta": [
+      { "icon": "clock", "label": "Deleted within 30 days" },
+      { "icon": "lock", "label": "We confirm it is you first" }
+    ],
+    "background": {
+      "src": "/images/photos/photo-showroom-wide.jpg",
+      "alt": "",
+      "width": 600,
+      "height": 338
+    }
+  },
+  "warning": "This cannot be undone. If you own the workshop, deleting it removes the workspace for your whole team.",
+  "form": {
+    "title": "Request deletion",
+    "contact": {
+      "label": "Email or mobile number you sign in with",
+      "placeholder": "ramesh@jangidarts.in"
+    },
+    "workshop": { "label": "Workshop name", "placeholder": "Jangid Arts" },
+    "reason": { "label": "Reason (optional)", "placeholder": "Tell us why you are leaving" },
+    "confirm": "I understand this cannot be undone",
+    "submit": "Request account deletion"
+  },
+  "steps": {
+    "title": "How it works",
+    "items": [
+      {
+        "title": "Send the request",
+        "body": "Fill in the form with the email or mobile number you sign in with."
+      },
+      { "title": "Confirm it is you", "body": "We send a one-time code to your mobile number." },
+      {
+        "title": "We delete your account",
+        "body": "Your account and its data are removed within 30 days."
+      }
+    ]
+  },
+  "lists": [
+    {
+      "icon": "trash",
+      "title": "What is deleted",
+      "items": [
+        "Your profile and sign-in",
+        "Products, photos and AI images",
+        "Stock, locations and QR labels",
+        "Customers, follow-ups and campaigns",
+        "Catalog links, listings and your storefront"
+      ]
+    },
+    {
+      "icon": "lock",
+      "title": "What we keep",
+      "items": [
+        "Records we must keep by law, such as tax records",
+        "Messages already sent to buyers, which stay with those buyers",
+        "Listings on other marketplaces, until you remove them there"
+      ]
+    }
+  ]
+}

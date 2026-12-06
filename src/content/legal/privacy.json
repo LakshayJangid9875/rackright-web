@@ -1,0 +1,174 @@
+{
+  "slug": "privacy",
+  "seo": {
+    "title": "Privacy policy",
+    "description": "What RackRight collects when you use the app and this website, and what we do with it. Written in plain words."
+  },
+  "hero": {
+    "breadcrumb": "Privacy policy",
+    "eyebrow": "Legal",
+    "title": "Privacy policy",
+    "subtitle": "What RackRight collects when you use the app and this website, and what we do with it. Written in plain words.",
+    "meta": [
+      {
+        "icon": "calendar",
+        "label": "Last updated 1 December 2026"
+      },
+      {
+        "icon": "phone",
+        "label": "App and website"
+      }
+    ],
+    "background": {
+      "src": "/images/photos/photo-showroom-wide.jpg",
+      "alt": "",
+      "width": 600,
+      "height": 338
+    }
+  },
+  "glance": [
+    {
+      "icon": "shieldCheck",
+      "title": "You confirm first",
+      "body": "Nothing is saved until you check it and confirm."
+    },
+    {
+      "icon": "camera",
+      "title": "Photos stay on your phone",
+      "body": "Until you save a product, your photos do not leave the device."
+    },
+    {
+      "icon": "sparkles",
+      "title": "AI only with approval",
+      "body": "Nothing AI-made is used or shown to buyers unasked."
+    }
+  ],
+  "sections": [
+    {
+      "number": "01",
+      "title": "Who we are",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "RackRight is an inventory, catalog and selling app for craft workshops and makers. This policy covers the RackRight app, RackRight Market and this website."
+        }
+      ]
+    },
+    {
+      "number": "02",
+      "title": "What we collect",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "We collect only what is needed to run your workspace."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Account details: your name, mobile number, email and workshop name.",
+            "Workshop content: the products, photos, stock, locations, customers, catalog links and messages you create.",
+            "Device details: your language, app version and basic diagnostics.",
+            "Permissions you allow: the camera for product photos, shelf QR labels and visiting cards, and notifications for low stock, follow-ups and enquiries."
+          ]
+        }
+      ]
+    },
+    {
+      "number": "03",
+      "title": "What stays on your phone",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Photos stay on your phone until you save a product. RackRight suggests the details and nothing is saved until you confirm it. Work done offline is kept as drafts on the device and sent when you are back online."
+        }
+      ]
+    },
+    {
+      "number": "04",
+      "title": "How we use it",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "We use your information to:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Run your workspace and keep stock, catalogs and follow-ups in step for your team.",
+            "Send the alerts you have switched on.",
+            "Publish to the marketplaces and social accounts you connect.",
+            "Keep RackRight secure and fix problems."
+          ]
+        }
+      ]
+    },
+    {
+      "number": "05",
+      "title": "AI features",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "When you ask for an AI suggestion or an AI image, the photo and details needed are processed to produce it. Nothing AI-made is used or shown to buyers until you approve it, and your original photo always stays."
+        }
+      ]
+    },
+    {
+      "number": "06",
+      "title": "Who can see your data",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Your workspace data stays within your workshop. Team members see what their role allows, and cost price is left out unless a role may see it. Buyers see only what you choose to share in a catalog link, a listing or your RackRight Market storefront. We do not sell your data."
+        }
+      ]
+    },
+    {
+      "number": "07",
+      "title": "Connected services",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "If you connect Amazon, Flipkart, Etsy, IndiaMART, Instagram or Facebook, the content you choose to publish is sent to that service and handled under its own policy. RackRight never sees the passwords of the accounts you connect."
+        }
+      ]
+    },
+    {
+      "number": "08",
+      "title": "Keeping and deleting",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "We keep your data while your account is open. You can ask us to delete your account and its data at any time from the [Delete account](/delete-account) page."
+        }
+      ]
+    },
+    {
+      "number": "09",
+      "title": "Your choices",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "You stay in control."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Change your details, language and notifications in Profile.",
+            "Switch the camera or notifications off in your phone settings.",
+            "Ask for a copy of your data, or a correction, by writing to us."
+          ]
+        }
+      ]
+    },
+    {
+      "number": "10",
+      "title": "Contact",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Questions about privacy? Write to [privacy@rackright.in](mailto:privacy@rackright.in) and we will reply."
+        }
+      ]
+    }
+  ]
+}

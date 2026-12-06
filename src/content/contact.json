@@ -1,0 +1,61 @@
+{
+  "seo": {
+    "title": "Contact",
+    "description": "Tell us about your workshop and what you need. We will help you set it up."
+  },
+  "hero": {
+    "breadcrumb": "Contact",
+    "eyebrow": "Contact",
+    "title": "Write to us",
+    "subtitle": "Tell us about your workshop and what you need. We will help you set it up.",
+    "meta": [
+      { "icon": "message", "label": "Email or WhatsApp" },
+      { "icon": "globe", "label": "English, Hindi, Marwari, Gujarati" }
+    ],
+    "background": {
+      "src": "/images/photos/photo-workshop.jpg",
+      "alt": "",
+      "width": 340,
+      "height": 340
+    }
+  },
+  "help": {
+    "title": "Quick answers",
+    "body": "Offline use, languages and AI are covered in the questions on the home page.",
+    "cta": { "label": "Read the questions", "href": "/#questions" }
+  },
+  "form": {
+    "title": "Send a message",
+    "name": { "label": "Your name", "placeholder": "Ramesh Jangid" },
+    "workshop": { "label": "Workshop name", "placeholder": "Jangid Arts" },
+    "contact": { "label": "Email or mobile number", "placeholder": "ramesh@jangidarts.in" },
+    "message": { "label": "Message", "placeholder": "How can we help?" },
+    "submit": "Send message"
+  },
+  "ways": [
+    {
+      "icon": "mail",
+      "kicker": "Email",
+      "value": "support@rackright.in",
+      "note": "For help with your workspace",
+      "href": "mailto:support@rackright.in"
+    },
+    {
+      "icon": "phone",
+      "kicker": "Phone or WhatsApp",
+      "value": "+91 98290 12345",
+      "note": "Message us in your language",
+      "href": "tel:+919829012345"
+    },
+    {
+      "icon": "pin",
+      "kicker": "Address",
+      "value": "Jodhpur, Rajasthan, India",
+      "note": "Visits by appointment"
+    }
+  ],
+  "photoCard": {
+    "text": "Every piece in its right place.",
+    "image": { "src": "/images/photos/photo-shelves.jpg", "alt": "", "width": 340, "height": 340 }
+  }
+}

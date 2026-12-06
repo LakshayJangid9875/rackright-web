@@ -1,0 +1,563 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   RackRight design tokens
+   Source: Figma "RackRight Website" (Desktop 1440 / iPhone 390), via the legacy export.
+   Spacing is 1px-based so utilities map 1:1 to design pixels (gap-24 = 24px).
+   Breakpoints follow the design: base = phone, md = tablet, lg = laptop, xl = desktop.
+   ========================================================================== */
+@theme {
+  --spacing: 1px;
+
+  --breakpoint-sm: initial;
+  --breakpoint-md: 48rem; /* 768px */
+  --breakpoint-lg: 68.75rem; /* 1100px */
+  --breakpoint-xl: 77.5rem; /* 1240px */
+  --breakpoint-2xl: initial;
+
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: #fff;
+  --color-bg: #fffbfd;
+  --color-ink: #2a1220;
+  --color-plum: #601d41;
+  --color-plum-700: #4a1532;
+  --color-plum-900: #3e0f29;
+  --color-muted: #74566a;
+  --color-muted-2: #5e4a57;
+  --color-rose: #f5e1ec;
+  --color-rose-50: #fbf1f6;
+  --color-line: #edd6e3;
+  --color-line-2: #e2bfd2;
+  --color-pink: #f3d3e4;
+  --color-pink-2: #e4a9cc;
+  --color-mauve: #b08aa0;
+  --color-grey-tile: #efe6eb;
+  --color-green: #1c6a4b;
+  --color-green-bg: #dbf0e5;
+  --color-amber: #8a4b00;
+  --color-amber-bg: #fbebd0;
+  --color-danger: #a51d3a;
+  --color-danger-bg: #fadde3;
+
+  --font-sans: var(--font-poppins), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-gujarati: var(--font-hind-vadodara), var(--font-poppins), sans-serif;
+
+  /* Repeated type roles. One-off sizes use arbitrary values next to the component. */
+  --text-h1: clamp(56px, 5vw, 72px);
+  --text-h1--line-height: 1.08;
+  --text-h1--letter-spacing: -0.025em;
+  --text-h2: clamp(36px, 3.06vw, 44px);
+  --text-h2--line-height: 1.18;
+  --text-h2--letter-spacing: -0.015em;
+  --text-h3: 38px;
+  --text-h3--line-height: 1.2;
+  --text-h3--letter-spacing: -0.015em;
+  --text-sub: 18px;
+  --text-sub--line-height: 1.65;
+
+  /* Radius scale named by design pixels: rounded-24 = 24px. */
+  --radius-*: initial;
+  --radius-2: 2px;
+  --radius-6: 6px;
+  --radius-7: 7px;
+  --radius-12: 12px;
+  --radius-13: 13px;
+  --radius-14: 14px;
+  --radius-15: 15px;
+  --radius-16: 16px;
+  --radius-17: 17px;
+  --radius-18: 18px;
+  --radius-20: 20px;
+  --radius-22: 22px;
+  --radius-24: 24px;
+  --radius-26: 26px;
+  --radius-28: 28px;
+  --radius-32: 32px;
+  --radius-36: 36px;
+  --radius-44: 44px;
+  --radius-48: 48px;
+  --radius-pill: 99px;
+  --radius-full: 9999px;
+
+  --shadow-sh: 0 6px 20px rgba(96, 29, 65, 0.08);
+  --shadow-card: 0 1px 2px rgba(96, 29, 65, 0.05), 0 14px 32px rgba(96, 29, 65, 0.09);
+  --shadow-lift: 0 1px 2px rgba(96, 29, 65, 0.05), 0 18px 40px rgba(96, 29, 65, 0.18);
+  --shadow-float: 0 14px 36px rgba(62, 15, 41, 0.16);
+  --shadow-btn: 0 10px 22px rgba(96, 29, 65, 0.32);
+  --shadow-btn-light: 0 10px 22px rgba(96, 29, 65, 0.3);
+  --shadow-step: 0 18px 40px rgba(62, 15, 41, 0.4);
+  --shadow-pop: 0 32px 80px rgba(62, 15, 41, 0.35);
+  --shadow-help: 0 14px 30px rgba(96, 29, 65, 0.25);
+  --shadow-cta: 0 18px 40px rgba(96, 29, 65, 0.28);
+  --shadow-snap: 0 14px 30px rgba(96, 29, 65, 0.2);
+  --shadow-pbtn: 0 8px 24px rgba(96, 29, 65, 0.1);
+  --shadow-pbtn-hover: 0 12px 28px rgba(96, 29, 65, 0.3);
+  --shadow-panel: 0 18px 40px rgba(96, 29, 65, 0.12);
+  --shadow-dl: 0 24px 56px rgba(138, 75, 0, 0.18), 0 2px 4px rgba(138, 75, 0, 0.06);
+  --shadow-store:
+    0 18px 34px rgba(62, 15, 41, 0.38), 0 4px 8px rgba(62, 15, 41, 0.22),
+    inset 0 1px 1px rgba(255, 255, 255, 0.18);
+  --shadow-store-hover:
+    0 24px 40px rgba(62, 15, 41, 0.42), 0 4px 8px rgba(62, 15, 41, 0.22),
+    inset 0 1px 1px rgba(255, 255, 255, 0.18);
+
+  --ease-pop: cubic-bezier(0.45, 1.45, 0.8, 1);
+  --ease-modal: cubic-bezier(0.2, 0.9, 0.3, 1.15);
+
+  --animate-float-a: float8 2.4s ease-in-out infinite alternate;
+  --animate-float-b: float8 2.4s 1.2s ease-in-out infinite alternate;
+  --animate-pulse-glow: pulseGlow 3s ease-in-out infinite alternate;
+  --animate-pop-in: popIn 0.35s var(--ease-modal) both;
+  --animate-draw: draw 0.5s 0.2s ease-out forwards;
+}
+
+/* Brand gradients */
+@utility bg-grad {
+  background-image: linear-gradient(135deg, #4a1231 0%, #601d41 45%, #93356a 100%);
+}
+@utility bg-hero {
+  background-image: linear-gradient(180deg, #fffbfd 0%, #f8e6f0 55%, #efcde0 100%);
+}
+@utility bg-stage {
+  background-image: linear-gradient(180deg, #fbf1f6 0%, #f1d5e4 100%);
+}
+@utility bg-market {
+  background-image: linear-gradient(180deg, #7a2756 0%, #601d41 50%, #3e0f29 100%);
+}
+@utility bg-download {
+  background-image: linear-gradient(113deg, #fff4e0 0%, #fbe2b6 55%, #f3c98c 100%);
+}
+@utility bg-gtile {
+  background-image: linear-gradient(180deg, #fdeef6, #eec6db);
+}
+@utility bg-store {
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 55%),
+    linear-gradient(180deg, #4a1532, #2a1220);
+}
+
+/* Page gutter: 20px on phones, 40px from tablet, centred 1200px column on wide screens. */
+@utility px-page {
+  padding-inline: max(var(--gut), calc((100% - 1200px) / 2));
+}
+
+/* --------------------------------------------------------------------------
+   Artboard units. Inside <Artboard>, --u is one design pixel of that artboard,
+   so fixed compositions scale down with their column. Outside, --u is 1px.
+   u-* utilities take design pixels: u-w-60, u-text-14.5, u-rounded-22.
+   -------------------------------------------------------------------------- */
+@utility u-w-* {
+  width: calc(var(--u) * --value(number));
+}
+@utility u-h-* {
+  height: calc(var(--u) * --value(number));
+}
+@utility u-size-* {
+  width: calc(var(--u) * --value(number));
+  height: calc(var(--u) * --value(number));
+}
+@utility u-p-* {
+  padding: calc(var(--u) * --value(number));
+}
+@utility u-px-* {
+  padding-inline: calc(var(--u) * --value(number));
+}
+@utility u-py-* {
+  padding-block: calc(var(--u) * --value(number));
+}
+@utility u-pl-* {
+  padding-left: calc(var(--u) * --value(number));
+}
+@utility u-pr-* {
+  padding-right: calc(var(--u) * --value(number));
+}
+@utility u-mt-* {
+  margin-top: calc(var(--u) * --value(number));
+}
+@utility u-gap-* {
+  gap: calc(var(--u) * --value(number));
+}
+@utility u-border-* {
+  border-width: calc(var(--u) * --value(number));
+}
+@utility u-rounded-* {
+  border-radius: calc(var(--u) * --value(number));
+}
+@utility u-text-* {
+  font-size: calc(var(--u) * --value(number));
+}
+@utility u-leading-* {
+  line-height: calc(var(--u) * --value(number));
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+@layer base {
+  :root {
+    --gut: 20px;
+    --nav-h: 72px;
+    --u: 1px;
+  }
+  @media (width >= 48rem) {
+    :root {
+      --gut: 40px;
+      --nav-h: 84px;
+    }
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--nav-h);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-bg font-sans text-[16px] leading-[1.5] text-ink antialiased;
+    overflow-x: hidden;
+  }
+  main {
+    overflow-x: clip;
+  }
+  img,
+  svg {
+    display: block;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-plum);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  .on-plum :focus-visible {
+    outline-color: #fff;
+  }
+  body:has(dialog[open]) {
+    overflow: hidden;
+  }
+}
+
+/* ==========================================================================
+   Artboard layout (positions are data-driven, set as CSS variables)
+   ========================================================================== */
+@layer components {
+  .artboard {
+    --aw: var(--aw-d);
+    --ah: var(--ah-d);
+    position: relative;
+    flex: none;
+    width: min(100%, calc(var(--aw) * 1px));
+    aspect-ratio: var(--aw) / var(--ah);
+    container-type: inline-size;
+  }
+  .artboard__in {
+    --u: calc(100cqw / var(--aw));
+    position: absolute;
+    inset: 0;
+  }
+  .ab-item {
+    position: absolute;
+    left: calc(var(--u) * var(--x));
+    top: calc(var(--u) * var(--y));
+  }
+  .ab-w {
+    width: calc(var(--u) * var(--w));
+  }
+  .ab-h {
+    height: calc(var(--u) * var(--h));
+  }
+  /* Phone layout: artboards and items may carry a second set of coordinates. */
+  @media (width < 48rem) {
+    .artboard.ab-m {
+      --aw: var(--aw-m);
+      --ah: var(--ah-m);
+    }
+    .ab-item.ab-m {
+      left: calc(var(--u) * var(--x-m));
+      top: calc(var(--u) * var(--y-m));
+    }
+    .ab-item.ab-m.ab-w {
+      width: calc(var(--u) * var(--w-m));
+    }
+    .ab-item.ab-m.ab-h {
+      height: calc(var(--u) * var(--h-m));
+    }
+    .ab-hide-m {
+      display: none;
+    }
+  }
+  @media (width >= 48rem) {
+    .ab-only-m {
+      display: none;
+    }
+  }
+}
+
+/* ==========================================================================
+   Motion
+   ========================================================================== */
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes navIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes up20 {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes up22 {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes up16 {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes wordIn {
+  from {
+    opacity: 0;
+    transform: translateY(36px);
+    filter: blur(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+@keyframes photoFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes photoScale {
+  from {
+    transform: scale(0.94);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes phoneUp {
+  from {
+    transform: translateY(70px);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes cardPop {
+  from {
+    transform: translateY(18px) scale(0.8);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes float6 {
+  to {
+    translate: 0 -6px;
+  }
+}
+@keyframes float8 {
+  to {
+    translate: 0 -8px;
+  }
+}
+@keyframes float9 {
+  to {
+    translate: 0 -9px;
+  }
+}
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes revealScale {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes revealLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes revealRight {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pulseGlow {
+  to {
+    scale: 1.1;
+  }
+}
+
+@layer components {
+  /* Hero entrance sequence (same timings as the original). */
+  .js .anim-nav {
+    animation: navIn 0.5s ease-out both;
+  }
+  .js .anim-hero-eyebrow {
+    animation: up20 0.5s 0.15s ease-out both;
+  }
+  .js .anim-hero-word {
+    display: inline-block;
+    animation: wordIn 0.277s ease-out both;
+    animation-delay: calc(var(--i) * 0.1246s);
+  }
+  .js .anim-hero-lead {
+    animation: up22 0.55s 0.65s ease-out both;
+  }
+  .js .anim-hero-ctas {
+    animation: up22 0.55s 0.8s ease-out both;
+  }
+  .js .anim-hero-check {
+    animation: up16 0.5s ease-out both;
+    animation-delay: calc(0.95s + var(--i) * 0.1s);
+  }
+  .js .anim-hero-photo {
+    animation:
+      photoFade 0.6s 0.3s ease-out both,
+      photoScale 0.8s 0.3s ease-out both;
+  }
+  .js .anim-hero-phone {
+    animation:
+      photoFade 0.5s 0.45s ease-out both,
+      phoneUp 0.9s 0.45s ease-out both,
+      float6 2.6s 1.35s ease-in-out infinite alternate;
+  }
+  .js .anim-hero-card {
+    animation:
+      photoFade 0.3s ease-out both,
+      cardPop 0.45s var(--ease-pop) both,
+      float9 1.75s ease-in-out infinite alternate;
+    animation-delay:
+      calc(1.2s + var(--i) * 0.25s), calc(1.2s + var(--i) * 0.25s), calc(1.65s + var(--i) * 0.25s);
+  }
+
+  /* Scroll reveal: elements with data-reveal fade in when <RevealObserver> marks them.
+     Keyframes (not transitions) so hover transitions on the same element keep working. */
+  .js [data-reveal] {
+    opacity: 0;
+  }
+  .js [data-reveal][data-in] {
+    animation: revealUp 0.6s ease-out both;
+    animation-delay: calc(var(--i, 0) * 0.09s);
+  }
+  .js [data-reveal="scale"][data-in] {
+    animation-name: revealScale;
+  }
+  .js [data-reveal="left"][data-in] {
+    animation-name: revealLeft;
+  }
+  .js [data-reveal="right"][data-in] {
+    animation-name: revealRight;
+  }
+
+  /* How-it-works track line grows once its step is revealed. */
+  .js .step-line {
+    transform: scaleX(0);
+    transition: transform 0.5s ease-out;
+    transition-delay: calc(var(--i, 0) * 0.09s + 0.25s);
+  }
+  .js [data-in] .step-line {
+    transform: none;
+  }
+
+  /* Success tick draws itself. */
+  .tick-draw svg {
+    stroke-dasharray: 30;
+    stroke-dashoffset: 30;
+    animation: var(--animate-draw);
+  }
+  .js .tick-draw[data-reveal]:not([data-in]) svg {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .js [data-reveal],
+  .js .step-line {
+    opacity: 1;
+    transform: none;
+  }
+  .tick-draw svg {
+    stroke-dashoffset: 0;
+  }
+}

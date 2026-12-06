@@ -1,0 +1,27 @@
+{
+  "seo": {
+    "title": "Thank you",
+    "description": "We have your request. You will hear from us shortly."
+  },
+  "hero": {
+    "breadcrumb": "Thank you",
+    "eyebrow": "Thank you",
+    "title": "We have your request.",
+    "subtitle": "You will hear from us shortly.",
+    "meta": [{ "icon": "check", "label": "Request received" }],
+    "background": {
+      "src": "/images/photos/photo-brassware.jpg",
+      "alt": "",
+      "width": 340,
+      "height": 340
+    }
+  },
+  "title": "What happens next",
+  "items": [
+    "We have the details you sent.",
+    "We reply to the email or mobile number you gave.",
+    "For a deletion request, we first confirm it is you with a one-time code."
+  ],
+  "primaryCta": { "label": "Back to home", "href": "/" },
+  "secondaryCta": { "label": "Read the questions", "href": "/#questions" }
+}
