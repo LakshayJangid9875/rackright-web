@@ -20,7 +20,7 @@ export const ACCESS_COOKIE = "rr_at";
 export const REFRESH_COOKIE = "rr_rt";
 
 const GENERIC_ERROR = "Something went wrong. Please try again in a moment.";
-const NOT_CONFIGURED = "Sign-in isn’t available right now. Please try again later.";
+const NOT_CONFIGURED = "This isn’t available right now. Please try again later.";
 
 export interface OtpChallenge {
   challengeId: string;
