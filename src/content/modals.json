@@ -3,55 +3,50 @@
   "signin": {
     "kicker": "Namaste",
     "title": "Welcome back",
-    "body": "Sign in with the account your workshop owner gave you.",
-    "identifier": { "label": "Email or mobile number", "placeholder": "ramesh@jangidarts.in" },
-    "password": { "label": "Password", "placeholder": "••••••••••" },
-    "remember": "Keep me signed in",
-    "forgot": "Forgot password?",
-    "submit": "Sign in",
-    "divider": "or",
-    "otp": "Send me a one-time code",
+    "body": "Sign in with the mobile number your company admin added. We’ll text you a one-time code.",
+    "mobile": {
+      "label": "Mobile number",
+      "placeholder": "98290 12345"
+    },
+    "countryCode": "+91",
+    "submit": "Send code",
     "signupPrompt": "New to RackRight?",
-    "signupLink": "Sign up",
+    "signupLink": "Request access",
     "footnote": "Your workspace data stays within your workshop."
-  },
-  "forgot": {
-    "kicker": "No problem",
-    "title": "Forgot your password?",
-    "body": "Enter the email or mobile number you sign in with. We’ll send a link to set a new one.",
-    "identifier": { "label": "Email or mobile number", "placeholder": "priya@jangidarts.in" },
-    "submit": "Send reset link",
-    "note": "Staff added by mobile only? Ask your owner — they can reset it from Team.",
-    "back": "Back to sign in"
-  },
-  "sent": {
-    "title": "Check your inbox",
-    "body": "We sent a link to {address}. Open it to set a new password.",
-    "fallbackAddress": "priya@jangidarts.in",
-    "back": "Back to sign in"
   },
   "otp": {
     "kicker": "Verify it’s you",
     "title": "Enter the code",
-    "body": "We sent a 6-digit code to +91 98290 •••45 by SMS.",
+    "body": "We sent a 6-digit code to {mobile} by SMS.",
+    "changeNumber": "Change number",
+    "redirecting": "Opening your dashboard…",
     "codeLabel": "6-digit code",
     "digitLabel": "Digit {n}",
     "resendIn": "Didn’t get it? New code in",
     "resendPrompt": "Didn’t get it?",
     "resend": "Send a new code",
-    "resendSeconds": 28,
-    "submit": "Verify",
-    "usePassword": "Use password instead"
+    "resendSeconds": 30,
+    "resent": "New code sent.",
+    "submit": "Verify and sign in"
   },
   "signup": {
-    "title": "Create your account",
-    "body": "Set up RackRight for your workshop.",
-    "name": { "label": "Your name", "placeholder": "Ramesh Jangid" },
-    "workshop": { "label": "Workshop name", "placeholder": "Jangid Arts" },
-    "identifier": { "label": "Email or mobile number", "placeholder": "ramesh@jangidarts.in" },
-    "password": { "label": "Password", "placeholder": "••••••••••" },
+    "title": "Request access",
+    "body": "Tell us about your workshop. We’ll set up your account and text you on this number when it’s ready.",
+    "name": {
+      "label": "Your name",
+      "placeholder": "Ramesh Jangid"
+    },
+    "workshop": {
+      "label": "Workshop name",
+      "placeholder": "Jangid Arts"
+    },
+    "mobile": {
+      "label": "Mobile number",
+      "placeholder": "98290 12345"
+    },
+    "countryCode": "+91",
     "consent": "I agree to the [Terms of use](/terms) and [Privacy policy](/privacy)",
-    "submit": "Create account",
+    "submit": "Request access",
     "signinPrompt": "Already have an account?",
     "signinLink": "Sign in"
   },
@@ -59,16 +54,28 @@
     "kicker": "Demo",
     "title": "Book a demo",
     "body": "See RackRight working with your own pieces. Leave your details and we will arrange a time.",
-    "name": { "label": "Your name", "placeholder": "Ramesh Jangid" },
-    "workshop": { "label": "Workshop name", "placeholder": "Jangid Arts" },
-    "mobile": { "label": "Mobile number", "placeholder": "+91 98290 12345" },
+    "name": {
+      "label": "Your name",
+      "placeholder": "Ramesh Jangid"
+    },
+    "workshop": {
+      "label": "Workshop name",
+      "placeholder": "Jangid Arts"
+    },
+    "mobile": {
+      "label": "Mobile number",
+      "placeholder": "+91 98290 12345"
+    },
     "submit": "Request a demo"
   },
   "getapp": {
     "kicker": "Get the app",
     "title": "RackRight on your phone",
     "body": "Enter your mobile number and we will send you a link to the app.",
-    "mobile": { "label": "Mobile number", "placeholder": "+91 98290 12345" },
+    "mobile": {
+      "label": "Mobile number",
+      "placeholder": "+91 98290 12345"
+    },
     "submit": "Send me the link",
     "footnote": "Works in English, Hindi, Marwari and Gujarati."
   },
@@ -87,7 +94,10 @@
       "Ask for a quote on any piece"
     ],
     "hint": "The Market opens in the RackRight app.",
-    "cta": { "label": "Get the app", "modal": "getapp" },
+    "cta": {
+      "label": "Get the app",
+      "modal": "getapp"
+    },
     "phone": {
       "src": "/images/phones/phone-market-home.png",
       "alt": "RackRight Market home screen in the app",

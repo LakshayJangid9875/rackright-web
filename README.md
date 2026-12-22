@@ -26,11 +26,24 @@ npm run dev                  # http://localhost:3000
 
 ### Environment variables
 
-| Variable                    | Required       | Purpose                                                                                |
-| --------------------------- | -------------- | -------------------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL`      | For production | Canonical URLs, Open Graph, sitemap and robots. Falls back to `http://localhost:3000`. |
-| `CONTENT_API_URL`           | No             | Load content as remote JSON instead of the files in `src/content` (see below).         |
-| `NEXT_PUBLIC_FORMS_API_URL` | No             | Send form submissions to a backend. Without it, forms use mock responses.              |
+| Variable               | Required       | Purpose                                                                                |
+| ---------------------- | -------------- | -------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL` | For production | Canonical URLs, Open Graph, sitemap and robots. Falls back to `http://localhost:3000`. |
+| `CONTENT_API_URL`      | No             | Load content as remote JSON instead of the files in `src/content` (see below).         |
+| `RACKRIGHT_API_URL`    | Yes            | The RackRight backend, used by sign-in and all forms (server-side only).               |
+| `ADMIN_DASHBOARD_URL`  | Yes            | Where a signed-in visitor is sent.                                                     |
+| `AUTH_COOKIE_DOMAIN`   | For production | Parent domain shared with the admin app. Empty on localhost.                           |
+
+### Run it with the backend
+
+The backend and the admin app live in the `rackright` repo:
+
+```bash
+pnpm db:up && pnpm api:dev     # API on http://localhost:4000
+pnpm web:dev --port 3001       # admin app on http://localhost:3001
+```
+
+A local backend writes one-time codes to its log instead of sending an SMS.
 
 ## Routes
 
@@ -98,22 +111,18 @@ public/images/      phone mockups, photos and store icons
 
 All forms are validated in the browser (`src/lib/validators.ts`): required fields, email or
 Indian mobile number, a 6-digit code, and the consent and confirmation checkboxes. Submission goes
-through `src/services/forms.ts`:
-
-- **Mock (default).** Without `NEXT_PUBLIC_FORMS_API_URL`, a submission resolves after about
-  600 ms and nothing is sent.
-- **Backend.** With it set, each form is POSTed as JSON to `${NEXT_PUBLIC_FORMS_API_URL}/<form>`.
-  The form names are `signin`, `forgot`, `otp`, `signup`, `demo`, `getapp`, `contact` and
-  `deleteAccount`. Answer 2xx on success, or 4xx with `{ "message": "…" }` to show that message
-  to the visitor.
+through `src/services/forms.ts` to this site's own `/api/forms/<form>` route, which calls the
+backend's `POST /api/v1/public/leads`. The forms are `signup`, `demo`, `getapp`, `contact` and
+`deleteAccount`. Each request becomes a contact with a follow-up in the platform team's CRM; the
+visitor only sees "thank you" once it is stored. Sign-in uses `/api/auth/otp/*`.
 
 The contact and delete-account forms go to `/thank-you` on success. Popup forms move to the next
 popup.
 
 ## Before going live
 
-1. **Connect the forms** to real endpoints (above). Sign in, sign up and the one-time code are
-   front-end only today, with no authentication behind them.
+1. **Set the backend variables** (above). Sign-in needs the site and the admin app on one parent
+   domain.
 2. **Confirm the business details**: `support@rackright.in`, `privacy@rackright.in`,
    `+91 98290 12345`, the Jodhpur address, the "Last updated" dates on the legal pages, and the
    legal text itself. These were carried over from the design as-is.

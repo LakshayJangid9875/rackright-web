@@ -1,32 +1,22 @@
 /**
  * Form submission layer (client-side).
  *
- * MOCK: until the backend exists, submissions resolve after a short delay without sending
- * anything. Set NEXT_PUBLIC_FORMS_API_URL to POST each form as JSON to
- * `${NEXT_PUBLIC_FORMS_API_URL}/<form>` (for example /contact, /signin). The backend should
- * answer 2xx on success, or 4xx with `{ "message": "..." }` to show an error to the visitor.
+ * Each form is posted to this site's own /api/forms/<form> route, which passes it to the RackRight
+ * backend from the server (src/app/api/forms/[form]/route.ts). Success is only reported once the
+ * backend has stored the request. Sign-in has its own service (services/auth.ts).
  */
 import type { FormName, FormValues } from "@/lib/validators";
 
 export type SubmitResult = { ok: true } | { ok: false; message: string };
 
 const GENERIC_ERROR = "Something went wrong. Please try again in a moment.";
-const MOCK_LATENCY_MS = 600;
 
 export async function submitForm<F extends FormName>(
   form: F,
   values: FormValues<F>,
 ): Promise<SubmitResult> {
-  const baseUrl = process.env.NEXT_PUBLIC_FORMS_API_URL;
-
-  if (!baseUrl) {
-    // MOCK: replace with the backend endpoint (see the module comment).
-    await new Promise((resolve) => setTimeout(resolve, MOCK_LATENCY_MS));
-    return { ok: true };
-  }
-
   try {
-    const response = await fetch(`${baseUrl.replace(/\/$/, "")}/${form}`, {
+    const response = await fetch(`/api/forms/${form}`, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify(values),

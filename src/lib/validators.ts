@@ -15,6 +15,17 @@ export const messages = {
 
 const indianMobile = /^(?:\+?91[\s-]?|0)?[6-9]\d{4}[\s-]?\d{5}$/;
 
+/** Turns any accepted spelling of an Indian mobile number into E.164 (+91XXXXXXXXXX). */
+export function toE164(mobile: string): string {
+  return `+91${mobile.replace(/\D/g, "").slice(-10)}`;
+}
+
+/** "+919829012345" → "+91 98290 •••45", for showing where a code was sent. */
+export function maskMobile(e164: string): string {
+  const digits = e164.replace(/\D/g, "").slice(-10);
+  return `+91 ${digits.slice(0, 5)} •••${digits.slice(-2)}`;
+}
+
 const required = z.string().trim().min(1, messages.required);
 
 const identifier = required.refine(
@@ -27,10 +38,9 @@ const mobile = required.refine((value) => indianMobile.test(value), messages.mob
 const consent = z.literal(true, { error: messages.consent });
 
 export const formSchemas = {
-  signin: z.object({ identifier, password: required, remember: z.boolean() }),
-  forgot: z.object({ identifier }),
+  signin: z.object({ mobile }),
   otp: z.object({ code: z.string().regex(/^\d{6}$/, messages.otp) }),
-  signup: z.object({ name: required, workshop: required, identifier, password: required, consent }),
+  signup: z.object({ name: required, workshop: required, mobile, consent }),
   demo: z.object({ name: required, workshop: required, mobile }),
   getapp: z.object({ mobile }),
   contact: z.object({

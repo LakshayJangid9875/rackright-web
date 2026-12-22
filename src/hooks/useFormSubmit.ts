@@ -6,6 +6,9 @@ import { validateForm, type FieldErrors, type FormName, type FormValues } from "
 
 type Status = "idle" | "submitting" | "error";
 
+type SubmitOutcome<D> = { ok: true; data?: D } | { ok: false; message: string };
+export type Submitter<F extends FormName, D> = (values: FormValues<F>) => Promise<SubmitOutcome<D>>;
+
 /** Reads every named control of a form; checkboxes become booleans. */
 function readForm(form: HTMLFormElement): Record<string, unknown> {
   const values: Record<string, unknown> = {};
@@ -24,9 +27,11 @@ function readForm(form: HTMLFormElement): Record<string, unknown> {
  * Validation, submission and status for one form. Inputs stay uncontrolled; errors are shown
  * per field and the first invalid field receives focus.
  */
-export function useFormSubmit<F extends FormName>(
+export function useFormSubmit<F extends FormName, D = undefined>(
   form: F,
-  onSuccess: (values: FormValues<F>, element: HTMLFormElement) => void,
+  onSuccess: (values: FormValues<F>, element: HTMLFormElement, data: D) => void,
+  /** Sends the values somewhere other than the forms endpoint (e.g. the auth service). */
+  submit?: Submitter<F, D>,
 ) {
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<Status>("idle");
@@ -54,16 +59,18 @@ export function useFormSubmit<F extends FormName>(
       setErrors({});
       setMessage(null);
       setStatus("submitting");
-      const response = await submitForm(form, result.data);
+      const response = submit
+        ? await submit(result.data)
+        : ((await submitForm(form, result.data)) as SubmitOutcome<D>);
       if (response.ok) {
         setStatus("idle");
-        onSuccess(result.data, element);
+        onSuccess(result.data, element, response.data as D);
       } else {
         setStatus("error");
         setMessage(response.message);
       }
     },
-    [form, onSuccess],
+    [form, onSuccess, submit],
   );
 
   /** Clears a field's error as soon as the visitor edits it. */

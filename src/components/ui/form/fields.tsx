@@ -2,7 +2,6 @@
 
 import {
   useId,
-  useState,
   type InputHTMLAttributes,
   type ReactNode,
   type TextareaHTMLAttributes,
@@ -44,9 +43,11 @@ interface TextFieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "id
   label: string;
   icon: IconName;
   error?: string;
+  /** Fixed text shown before the input, such as a country code. */
+  prefix?: string;
 }
 
-export function TextField({ label, icon, error, className, ...input }: TextFieldProps) {
+export function TextField({ label, icon, error, prefix, className, ...input }: TextFieldProps) {
   const id = useId();
   return (
     <FieldShell id={id} label={label} error={error}>
@@ -54,6 +55,11 @@ export function TextField({ label, icon, error, className, ...input }: TextField
         className={cn(boxBase, "h-56", error ? "border-danger" : "border-transparent", className)}
       >
         <Icon name={icon} className="size-19" />
+        {prefix ? (
+          <span className="border-r border-line pr-10 text-[15px]/[1.4] font-semibold text-ink">
+            {prefix}
+          </span>
+        ) : null}
         <input
           id={id}
           className={controlBase}
@@ -61,49 +67,6 @@ export function TextField({ label, icon, error, className, ...input }: TextField
           aria-describedby={error ? `${id}-error` : undefined}
           {...input}
         />
-      </div>
-    </FieldShell>
-  );
-}
-
-interface PasswordFieldProps extends Omit<TextFieldProps, "icon" | "type"> {
-  showLabel?: string;
-  hideLabel?: string;
-}
-
-export function PasswordField({
-  label,
-  error,
-  showLabel = "Show password",
-  hideLabel = "Hide password",
-  ...input
-}: PasswordFieldProps) {
-  const id = useId();
-  const [visible, setVisible] = useState(false);
-  return (
-    <FieldShell id={id} label={label} error={error}>
-      <div className={cn(boxBase, "h-56", error ? "border-danger" : "border-transparent")}>
-        <Icon name="appLock" className="size-19 text-mauve" />
-        <input
-          id={id}
-          type={visible ? "text" : "password"}
-          className={controlBase}
-          aria-invalid={error ? true : undefined}
-          aria-describedby={error ? `${id}-error` : undefined}
-          {...input}
-        />
-        <button
-          type="button"
-          onClick={() => setVisible((v) => !v)}
-          aria-label={visible ? hideLabel : showLabel}
-          aria-pressed={visible}
-          className={cn(
-            "-mr-8 grid h-44 w-36 place-items-center",
-            visible ? "text-plum" : "text-muted",
-          )}
-        >
-          <Icon name="appEye" className="size-20" />
-        </button>
       </div>
     </FieldShell>
   );
