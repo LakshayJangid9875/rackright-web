@@ -3,9 +3,10 @@
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
+import type { OtpChallenge } from "@/services/auth";
 import type { ModalView, ModalsContent } from "@/types/content";
 import { MODAL_TITLE_ID, ModalContext, type ModalContextValue } from "./modal-context";
-import { ForgotView, OtpView, SentView, SignInView, SignUpView } from "./views/AuthViews";
+import { OtpView, SignInView, SignUpView } from "./views/AuthViews";
 import { DemoView, GetAppView, MarketView, ThanksView } from "./views/LeadViews";
 
 const CLOSE_MS = 250;
@@ -17,10 +18,6 @@ function ActiveView({ view, content }: { view: ModalView; content: ModalsContent
   switch (view) {
     case "signin":
       return <SignInView copy={content.signin} closeLabel={closeLabel} />;
-    case "forgot":
-      return <ForgotView copy={content.forgot} closeLabel={closeLabel} />;
-    case "sent":
-      return <SentView copy={content.sent} closeLabel={closeLabel} />;
     case "otp":
       return <OtpView copy={content.otp} closeLabel={closeLabel} />;
     case "signup":
@@ -39,7 +36,7 @@ function ActiveView({ view, content }: { view: ModalView; content: ModalsContent
 /**
  * Hosts every site popup in one native <dialog>: the browser provides Escape handling, an inert
  * page behind and focus return to the opener; Tab is kept inside. Views switch inside the open
- * dialog (sign in → forgot password → link sent, and so on).
+ * dialog (sign in → enter the code, and so on).
  */
 export function ModalProvider({
   content,
@@ -50,7 +47,7 @@ export function ModalProvider({
 }) {
   const [view, setView] = useState<ModalView | null>(null);
   const [closing, setClosing] = useState(false);
-  const [sentTo, setSentTo] = useState<string | null>(null);
+  const [pendingAuth, setPendingAuth] = useState<OtpChallenge | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const closeTimer = useRef<number | undefined>(undefined);
   const pathname = usePathname();
@@ -105,8 +102,8 @@ export function ModalProvider({
   useEffect(() => () => window.clearTimeout(closeTimer.current), []);
 
   const value = useMemo<ModalContextValue>(
-    () => ({ view, open, close, sentTo, setSentTo }),
-    [view, open, close, sentTo],
+    () => ({ view, open, close, pendingAuth, setPendingAuth }),
+    [view, open, close, pendingAuth],
   );
 
   return (

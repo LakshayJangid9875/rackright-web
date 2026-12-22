@@ -20,8 +20,6 @@ export const iconSchema = z.enum(iconNames);
 
 export const modalViewSchema = z.enum([
   "signin",
-  "forgot",
-  "sent",
   "otp",
   "signup",
   "demo",
@@ -382,45 +380,34 @@ const modalHeadSchema = z.object({
 export const modalsSchema = z.object({
   closeLabel: z.string(),
   signin: modalHeadSchema.extend({
-    identifier: inputCopySchema,
-    password: inputCopySchema,
-    remember: z.string(),
-    forgot: z.string(),
+    mobile: inputCopySchema,
+    /** Fixed country code shown before the number. */
+    countryCode: z.string(),
     submit: z.string(),
-    divider: z.string(),
-    otp: z.string(),
     signupPrompt: z.string(),
     signupLink: z.string(),
     footnote: z.string(),
   }),
-  forgot: modalHeadSchema.extend({
-    identifier: inputCopySchema,
-    submit: z.string(),
-    note: z.string(),
-    back: z.string(),
-  }),
-  sent: z.object({
-    title: z.string(),
-    /** {address} is replaced with the email or number the visitor entered. */
-    body: z.string(),
-    fallbackAddress: z.string(),
-    back: z.string(),
-  }),
   otp: modalHeadSchema.extend({
+    /** {mobile} is replaced with the masked number the code was sent to. */
+    body: z.string(),
+    changeNumber: z.string(),
+    redirecting: z.string(),
     codeLabel: z.string(),
     digitLabel: z.string(),
     resendIn: z.string(),
     resendPrompt: z.string(),
     resend: z.string(),
+    /** Fallback when the backend does not say how long to wait before resending. */
     resendSeconds: z.number().int().positive(),
+    resent: z.string(),
     submit: z.string(),
-    usePassword: z.string(),
   }),
   signup: modalHeadSchema.extend({
     name: inputCopySchema,
     workshop: inputCopySchema,
-    identifier: inputCopySchema,
-    password: inputCopySchema,
+    mobile: inputCopySchema,
+    countryCode: z.string(),
     consent: z.string(),
     submit: z.string(),
     signinPrompt: z.string(),

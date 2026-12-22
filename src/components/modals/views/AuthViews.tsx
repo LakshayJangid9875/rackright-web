@@ -1,37 +1,70 @@
 "use client";
 
-import { useCallback } from "react";
-import { Icon } from "@/components/icons/Icon";
-import { pillArrowClasses, pillClasses, pillIconClasses } from "@/components/ui/button-styles";
-import { Checkbox, FormError, PasswordField, TextField } from "@/components/ui/form/fields";
+import { useCallback, useState } from "react";
+import { pillClasses } from "@/components/ui/button-styles";
+import { Checkbox, FormError, TextField } from "@/components/ui/form/fields";
 import { OtpInput } from "@/components/ui/form/OtpInput";
 import { RichText } from "@/components/ui/RichText";
-import { formatSeconds, useCountdown } from "@/hooks/useCountdown";
 import { SubmitButton } from "@/components/ui/form/SubmitButton";
-import { useFormSubmit } from "@/hooks/useFormSubmit";
+import { formatSeconds, useCountdown } from "@/hooks/useCountdown";
+import { useFormSubmit, type Submitter } from "@/hooks/useFormSubmit";
+import { maskMobile, toE164 } from "@/lib/validators";
+import { requestOtp, verifyOtp, type OtpChallenge } from "@/services/auth";
 import type { ModalsContent } from "@/types/content";
 import { MODAL_TITLE_ID, useModal } from "../modal-context";
-import {
-  Footnote,
-  LinkRow,
-  ModalHeader,
-  ModalPanel,
-  ModalTitle,
-  SuccessTick,
-} from "../modal-parts";
+import { Footnote, LinkRow, ModalHeader, ModalPanel, ModalTitle } from "../modal-parts";
 
 interface ViewProps<K extends keyof ModalsContent> {
   copy: ModalsContent[K];
   closeLabel: string;
 }
 
+const GENERIC_ERROR = "Something went wrong. Please try again in a moment.";
+
+function MobileField({
+  copy,
+  countryCode,
+  defaultValue,
+  error,
+}: {
+  copy: { label: string; placeholder: string };
+  countryCode: string;
+  defaultValue?: string;
+  error?: string;
+}) {
+  return (
+    <TextField
+      name="mobile"
+      type="tel"
+      inputMode="tel"
+      autoComplete="tel-national"
+      maxLength={16}
+      label={copy.label}
+      placeholder={copy.placeholder}
+      icon="appPhone"
+      prefix={countryCode}
+      defaultValue={defaultValue}
+      error={error}
+    />
+  );
+}
+
 export function SignInView({ copy, closeLabel }: ViewProps<"signin">) {
   const id = MODAL_TITLE_ID;
-  const { open, close } = useModal();
-  const { errors, message, submitting, formProps } = useFormSubmit(
-    "signin",
-    useCallback(() => close(), [close]),
+  const { open, pendingAuth, setPendingAuth } = useModal();
+
+  const submit = useCallback<Submitter<"signin", OtpChallenge>>(
+    ({ mobile }) => requestOtp(toE164(mobile)),
+    [],
   );
+  const onSuccess = useCallback(
+    (_values: unknown, _form: HTMLFormElement, challenge: OtpChallenge) => {
+      setPendingAuth(challenge);
+      open("otp");
+    },
+    [open, setPendingAuth],
+  );
+  const { errors, message, submitting, formProps } = useFormSubmit("signin", onSuccess, submit);
 
   return (
     <ModalPanel labelledBy={id}>
@@ -40,43 +73,16 @@ export function SignInView({ copy, closeLabel }: ViewProps<"signin">) {
         {copy.body}
       </ModalTitle>
       <form {...formProps} className="contents">
-        <TextField
-          name="identifier"
-          label={copy.identifier.label}
-          placeholder={copy.identifier.placeholder}
-          icon="appMail"
-          autoComplete="username"
-          error={errors.identifier}
+        <MobileField
+          copy={copy.mobile}
+          countryCode={copy.countryCode}
+          // After "Change number", start from the number used last time.
+          defaultValue={pendingAuth?.mobile.replace(/^\+91/, "")}
+          error={errors.mobile}
         />
-        <PasswordField
-          name="password"
-          label={copy.password.label}
-          placeholder={copy.password.placeholder}
-          autoComplete="current-password"
-          error={errors.password}
-        />
-        <div className="flex items-center justify-between gap-12">
-          <Checkbox name="remember" defaultChecked>
-            {copy.remember}
-          </Checkbox>
-          <button
-            type="button"
-            onClick={() => open("forgot")}
-            className="text-[13.5px]/[1.4] font-semibold text-plum hover:underline"
-          >
-            {copy.forgot}
-          </button>
-        </div>
         <FormError message={message} />
         <SubmitButton label={copy.submit} submitting={submitting} />
       </form>
-      <div className="flex items-center gap-10 text-[12.5px]/[1.4] text-muted before:h-px before:flex-1 before:bg-line after:h-px after:flex-1 after:bg-line">
-        {copy.divider}
-      </div>
-      <button type="button" onClick={() => open("otp")} className={pillClasses("line")}>
-        <Icon name="appPhone" className={pillIconClasses} />
-        {copy.otp}
-      </button>
       <LinkRow>
         {copy.signupPrompt}{" "}
         <button type="button" onClick={() => open("signup")}>
@@ -88,82 +94,48 @@ export function SignInView({ copy, closeLabel }: ViewProps<"signin">) {
   );
 }
 
-export function ForgotView({ copy, closeLabel }: ViewProps<"forgot">) {
-  const id = MODAL_TITLE_ID;
-  const { open, setSentTo } = useModal();
-  const onSuccess = useCallback(
-    (values: { identifier: string }) => {
-      setSentTo(values.identifier);
-      open("sent");
-    },
-    [open, setSentTo],
-  );
-  const { errors, message, submitting, formProps } = useFormSubmit("forgot", onSuccess);
+/** Countdown until a new code may be sent, then the resend button. Remounted per challenge. */
+function ResendTimer({
+  copy,
+  seconds,
+  resent,
+  onResend,
+}: {
+  copy: ModalsContent["otp"];
+  seconds: number;
+  resent: boolean;
+  onResend: () => Promise<string | null>;
+}) {
+  const { left, done } = useCountdown(seconds);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  return (
-    <ModalPanel labelledBy={id} size="spacious">
-      <ModalHeader closeLabel={closeLabel} />
-      <ModalTitle id={id} kicker={copy.kicker} title={copy.title}>
-        {copy.body}
-      </ModalTitle>
-      <form {...formProps} className="contents">
-        <TextField
-          name="identifier"
-          label={copy.identifier.label}
-          placeholder={copy.identifier.placeholder}
-          icon="appMail"
-          autoComplete="username"
-          error={errors.identifier}
-        />
-        <FormError message={message} />
-        <SubmitButton label={copy.submit} submitting={submitting} leadingIcon="appMail" />
-      </form>
-      <p className="flex gap-10 rounded-16 bg-rose px-14 py-12 text-[13px]/[1.4] font-medium text-plum">
-        <Icon name="appUsers" className="size-18" />
-        <span>{copy.note}</span>
-      </p>
-      <button type="button" onClick={() => open("signin")} className={pillClasses("text")}>
-        {copy.back}
-      </button>
-    </ModalPanel>
-  );
-}
+  const resend = async () => {
+    setSending(true);
+    setError(null);
+    const failure = await onResend();
+    // On success this component is replaced (new challenge), so only failures land here.
+    if (failure) {
+      setError(failure);
+      setSending(false);
+    }
+  };
 
-export function SentView({ copy, closeLabel }: ViewProps<"sent">) {
-  const id = MODAL_TITLE_ID;
-  const { open, sentTo } = useModal();
-  const [before, after] = copy.body.split("{address}");
-
-  return (
-    <ModalPanel labelledBy={id} size="spacious">
-      <ModalHeader closeLabel={closeLabel} />
-      <SuccessTick />
-      <ModalTitle id={id} title={copy.title}>
-        {before}
-        <span className="break-all">{sentTo || copy.fallbackAddress}</span>
-        {after}
-      </ModalTitle>
-      <button type="button" onClick={() => open("signin")} className={pillClasses("solid")}>
-        {copy.back}
-        <Icon name="appArrow" className={pillArrowClasses} />
-      </button>
-    </ModalPanel>
-  );
-}
-
-function ResendTimer({ copy }: { copy: ModalsContent["otp"] }) {
-  const { left, done, restart } = useCountdown(copy.resendSeconds);
   return (
     <div
-      className="flex h-44 items-center justify-between rounded-16 bg-rose-50 px-14 py-12 text-[13px]/[1.4] text-muted"
+      className="flex min-h-44 items-center justify-between gap-12 rounded-16 bg-rose-50 px-14 py-12 text-[13px]/[1.4] text-muted"
       aria-live="polite"
     >
-      <span>{done ? copy.resendPrompt : copy.resendIn}</span>
+      <span className={error ? "text-danger" : undefined}>
+        {error ?? (done ? copy.resendPrompt : resent ? copy.resent : copy.resendIn)}
+      </span>
       {done ? (
         <button
           type="button"
-          onClick={restart}
-          className="text-[14px] font-semibold text-plum hover:underline"
+          onClick={resend}
+          disabled={sending}
+          aria-busy={sending}
+          className="text-[14px] font-semibold whitespace-nowrap text-plum hover:underline disabled:opacity-60"
         >
           {copy.resend}
         </button>
@@ -178,17 +150,64 @@ function ResendTimer({ copy }: { copy: ModalsContent["otp"] }) {
 
 export function OtpView({ copy, closeLabel }: ViewProps<"otp">) {
   const id = MODAL_TITLE_ID;
-  const { open, close } = useModal();
-  const { errors, message, submitting, formProps } = useFormSubmit(
-    "otp",
-    useCallback(() => close(), [close]),
+  const { open, pendingAuth, setPendingAuth } = useModal();
+  const [redirecting, setRedirecting] = useState(false);
+  const [resent, setResent] = useState(false);
+
+  const submit = useCallback<Submitter<"otp", { redirectUrl: string }>>(
+    async ({ code }) => {
+      if (!pendingAuth) return { ok: false, message: GENERIC_ERROR };
+      const result = await verifyOtp(pendingAuth.challengeId, code);
+      if (result.ok && !result.data.redirectUrl) return { ok: false, message: GENERIC_ERROR };
+      return result;
+    },
+    [pendingAuth],
   );
+
+  const onSuccess = useCallback(
+    (_values: unknown, _form: HTMLFormElement, { redirectUrl }: { redirectUrl: string }) => {
+      setRedirecting(true);
+      window.location.assign(redirectUrl);
+    },
+    [],
+  );
+
+  const { errors, message, submitting, formProps } = useFormSubmit("otp", onSuccess, submit);
+
+  // A new code cancels the earlier one, so the new challenge replaces the old.
+  const resend = useCallback(async () => {
+    if (!pendingAuth) return GENERIC_ERROR;
+    const result = await requestOtp(pendingAuth.mobile);
+    if (!result.ok) return result.message;
+    setResent(true);
+    setPendingAuth(result.data);
+    return null;
+  }, [pendingAuth, setPendingAuth]);
+
+  // Opened without a pending code (should not happen): ask for the number again.
+  if (!pendingAuth) {
+    return (
+      <ModalPanel labelledBy={id} size="spacious">
+        <ModalHeader closeLabel={closeLabel} />
+        <ModalTitle id={id} kicker={copy.kicker} title={copy.title} />
+        <button type="button" onClick={() => open("signin")} className={pillClasses("solid")}>
+          {copy.changeNumber}
+        </button>
+      </ModalPanel>
+    );
+  }
+
+  const [before, after] = copy.body.split("{mobile}");
 
   return (
     <ModalPanel labelledBy={id} size="spacious">
       <ModalHeader closeLabel={closeLabel} />
       <ModalTitle id={id} kicker={copy.kicker} title={copy.title}>
-        {copy.body}
+        {before}
+        <span className="font-semibold whitespace-nowrap text-ink">
+          {pendingAuth.maskedAddress || maskMobile(pendingAuth.mobile)}
+        </span>
+        {after}
       </ModalTitle>
       <form {...formProps} className="contents">
         <div className="flex flex-col gap-8">
@@ -198,18 +217,36 @@ export function OtpView({ copy, closeLabel }: ViewProps<"otp">) {
             digitLabel={copy.digitLabel}
             error={errors.code}
           />
-          <ResendTimer copy={copy} />
+          <ResendTimer
+            key={pendingAuth.challengeId}
+            copy={copy}
+            seconds={pendingAuth.resendAfterSeconds ?? copy.resendSeconds}
+            resent={resent}
+            onResend={resend}
+          />
         </div>
         <FormError message={message} />
-        <SubmitButton label={copy.submit} submitting={submitting} />
+        <SubmitButton
+          label={redirecting ? copy.redirecting : copy.submit}
+          submitting={submitting || redirecting}
+        />
       </form>
-      <button type="button" onClick={() => open("signin")} className={pillClasses("text")}>
-        {copy.usePassword}
+      <button
+        type="button"
+        onClick={() => open("signin")}
+        className={pillClasses("text")}
+        disabled={redirecting}
+      >
+        {copy.changeNumber}
       </button>
     </ModalPanel>
   );
 }
 
+/**
+ * Accounts are created by a company admin, never from the website, so "sign up" is a request
+ * for access sent to the RackRight team (forms service), not a sign-in.
+ */
 export function SignUpView({ copy, closeLabel }: ViewProps<"signup">) {
   const id = MODAL_TITLE_ID;
   const { open } = useModal();
@@ -241,21 +278,7 @@ export function SignUpView({ copy, closeLabel }: ViewProps<"signup">) {
           autoComplete="organization"
           error={errors.workshop}
         />
-        <TextField
-          name="identifier"
-          label={copy.identifier.label}
-          placeholder={copy.identifier.placeholder}
-          icon="appMail"
-          autoComplete="username"
-          error={errors.identifier}
-        />
-        <PasswordField
-          name="password"
-          label={copy.password.label}
-          placeholder={copy.password.placeholder}
-          autoComplete="new-password"
-          error={errors.password}
-        />
+        <MobileField copy={copy.mobile} countryCode={copy.countryCode} error={errors.mobile} />
         <Checkbox name="consent" defaultChecked error={errors.consent}>
           <RichText text={copy.consent} />
         </Checkbox>
